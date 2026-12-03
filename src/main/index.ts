@@ -11,6 +11,7 @@ import { accelerator, type Command } from '@shared/keys'
 import { createMainWindow, mainWindow, markQuitting } from './windows'
 import { checkForUpdates, initUpdater } from './updater'
 import { startPerf } from './perf'
+import { initLimits } from './limits'
 import { handleFileScheme, registerFileScheme } from './fileProtocol'
 
 const IS_MAC = process.platform === 'darwin'
@@ -110,6 +111,7 @@ app.whenReady().then(async () => {
   buildMenu()
   createMainWindow()
   initUpdater()
+  void initLimits()
   app.on('activate', () => {
     if (!mainWindow()) createMainWindow()
   })

@@ -63,6 +63,13 @@ Coding agents are good at writing code. Shipping it still means juggling a termi
 - A **Review** tab with a staged-file list and an inline or side-by-side diff, then **Commit** or **Commit & Push**.
 - Orbit locks branch switching while an agent is working on the branch.
 
+### 📊 Agent usage
+- A **Usage** panel above the git panel shows your plan limits for each Claude Code and Codex account: the 5-hour session, the week, per-model limits, extra credits, and tokens used today.
+- **Several accounts**: Orbit finds `~/.claude`, `~/.claude-*`, `~/.codex*` and `CLAUDE_CONFIG_DIR` on its own and takes their names from your aliases (e.g. `claude-work`). You can add any other config folder.
+- **Configurable tiles** (bar, gauge, number or list, half or full width) with drag to reorder, or a compact one-line-per-account view.
+- Refreshes every 1–30 minutes, or only when you ask (⟳, or click an account's "updated" time). The tick on each bar shows how far into the window you are.
+- Orbit only reads the sign-in Claude Code already has. It never refreshes it, so it can't log you out.
+
 ### 🛰️ Servers
 - **SSH / SFTP, FTP and FTPS**. Host, user, key / password / ssh-agent, jump host, default directory, plus tags and notes that agents can read.
 - SSH tabs show each connection step (connect, handshake, authenticate, shell) while they connect, and a plain-language error with **Retry** if it fails.

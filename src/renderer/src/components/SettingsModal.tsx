@@ -33,6 +33,32 @@ function ThemePicker() {
   )
 }
 
+/** The plan-limits widget above the git panel; changes apply right away. */
+function UsageBox() {
+  const cfg = useStore((s) => s.settings.limitsWidget)
+  return (
+    <div className="span2 mcp-box">
+      <div className="mcp-title">Agent usage</div>
+      <label className="check-row">
+        <input
+          type="checkbox"
+          checked={!!cfg?.show}
+          onChange={(e) => {
+            const show = e.target.checked
+            if (show && !cfg?.accounts.length) useStore.getState().set({ settingsOpen: false, limitsEditor: true })
+            else useStore.getState().updateSettings({ limitsWidget: { ...(cfg ?? { accounts: [], tiles: [], refreshMinutes: 5 }), show } })
+          }}
+        />
+        Show the session and weekly limits of your Claude Code / Codex accounts above the git panel
+      </label>
+      <p className="muted">
+        Read from the sign-ins the CLIs already saved, refreshed every {cfg?.refreshMinutes ? `${cfg.refreshMinutes} minutes` : 'time you ask'}.{' '}
+        <button className="link-btn" onClick={() => useStore.getState().set({ settingsOpen: false, limitsEditor: true })}>Customize…</button>
+      </p>
+    </div>
+  )
+}
+
 /** Hidden until unlocked: tools for looking under the hood. */
 function DeveloperBox() {
   const settings = useStore((s) => s.settings)
@@ -111,6 +137,7 @@ export function SettingsModal() {
               <span key={a.id} className={`pill ${a.available ? 'ok' : ''}`}>{a.label}</span>
             ))}
           </div>
+          <UsageBox />
           <div className="span2 mcp-box">
             <div className="mcp-title">Updates</div>
             <label className="check-row">

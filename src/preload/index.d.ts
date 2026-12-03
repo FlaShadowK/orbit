@@ -1,7 +1,7 @@
 import type {
   ActivityEntry, AgentBase, AgentInfo, AgentStatus, DirEntry, MainEvent, OrbitInfo, Server, ServerInput,
   SessionSpec, Settings, Space, SpaceGroup, UpdateState, GitChange, GitStatus, BeszelSnapshot, BeszelSystemRef, StatRange,
-  UsageReport
+  UsageReport, LimitsAccount, LimitsSnapshot
 } from '../shared/types'
 
 export interface TransferRequest {
@@ -33,6 +33,14 @@ export interface OrbitApi {
   /** the agent CLI running in each terminal, however it was started */
   runningAgents(): Promise<Record<string, AgentBase>>
   setTabTitle(tabId: string, title: string): Promise<void>
+  /** plan limits of agent accounts (usage widget) */
+  limits: {
+    get(): Promise<LimitsSnapshot[]>
+    /** one account, or all of them; resolves when done (updates also arrive as events) */
+    refresh(accountId?: string): Promise<LimitsSnapshot[]>
+    /** agent sign-ins found on this machine */
+    discover(): Promise<LimitsAccount[]>
+  }
 
   termStart(spec: SessionSpec): Promise<{ replay?: string; error?: string }>
   termWrite(id: string, data: string): void

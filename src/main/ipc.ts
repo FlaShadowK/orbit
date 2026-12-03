@@ -16,6 +16,7 @@ import { cacheRemoteFile, isFtp, remoteFs, serverFor } from './remoteFs'
 import { closeFtp } from './ftp'
 import { cancelTransfer, startTransfer, type TransferRequest } from './transfers'
 import { usageReport } from './usage'
+import { discoverAccounts, getLimits, refreshLimits, rescheduleLimits } from './limits'
 import { mcpEndpoint } from './mcp'
 import { parseSshConfig } from './sshConfig'
 import { shellEnv, which } from './shellEnv'
@@ -68,6 +69,7 @@ export function registerIpc(): void {
   h('settings:set', (_e, patch: Partial<Settings>) => {
     const next = store.setSettings(patch)
     if ('autoUpdate' in patch) rescheduleUpdates()
+    if ('limitsWidget' in patch) rescheduleLimits()
     // every window follows theme and developer settings
     emit({ type: 'settings', settings: next })
     return next
@@ -91,6 +93,9 @@ export function registerIpc(): void {
 
   // agents & status
   h('agents:list', () => listAgents())
+  h('limits:get', () => getLimits())
+  h('limits:refresh', (_e, accountId?: string) => refreshLimits(accountId))
+  h('limits:discover', () => discoverAccounts())
   h('status:get', () => getStatuses())
   h('agents:running', () => runningAgents())
   h('tab:title', (_e, tabId: string, title: string) => setTabTitle(tabId, title))

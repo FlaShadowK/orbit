@@ -3,6 +3,7 @@ import type { DirEntry, GitChangeKind, Space } from '@shared/types'
 import { useStore } from '@/store'
 import { Icon } from './Icon'
 import { GitPanel } from './GitPanel'
+import { LimitsPanel } from './LimitsWidget'
 import { CHANGE_LETTER } from './ChangesView'
 import { ContextMenu, type MenuAt, type MenuItem } from './ContextMenu'
 import { openExternally } from './FileViewer'
@@ -102,6 +103,7 @@ export function FileTree({ space }: { space: Space }) {
       <div className="tree-scroll" onContextMenu={(e) => openMenu(e, { name: space.name, path: space.root, dir: true })}>
         <Dir path={space.root} depth={0} version={version} filter={filter.toLowerCase()} initiallyOpen />
       </div>
+      <LimitsPanel />
       <GitPanel space={space} />
       {menu && <ContextMenu at={menu.at} items={entryMenu(menu.entry, space.root)} onClose={() => setMenu(null)} />}
     </div>

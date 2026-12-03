@@ -51,6 +51,8 @@ function OpenPalette() {
     list.push({ id: 'files', label: 'Toggle file tree', hint: keyLabel('toggleFiles', IS_MAC), icon: 'sidebar', run: () => state.set({ showFiles: !state.showFiles }) })
     list.push({ id: 'activity', label: 'Toggle activity log', hint: keyLabel('toggleActivity', IS_MAC), icon: 'activity', run: () => state.set({ showActivity: !state.showActivity }) })
     list.push({ id: 'settings', label: 'Settings', icon: 'settings', run: () => state.set({ settingsOpen: true }) })
+    list.push({ id: 'limits-refresh', label: 'Refresh agent usage', icon: 'refresh', run: () => void window.orbit.limits.refresh() })
+    list.push({ id: 'limits-edit', label: 'Customize usage widget…', icon: 'settings', run: () => state.set({ limitsEditor: true }) })
     for (const t of THEMES) list.push({ id: 'theme-' + t.id, label: `Theme: ${t.label}`, hint: t.kind, icon: 'settings', run: () => state.updateSettings({ theme: t.id }) })
     for (const s of state.servers) {
       if (!isFileOnly(s)) list.push({ id: 'ssh-' + s.id, label: `SSH: ${s.name}`, hint: s.host, icon: 'terminal', run: () => state.openSsh(s) })

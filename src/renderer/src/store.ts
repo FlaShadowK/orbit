@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ActivityEntry, AgentActivity, AgentBase, AgentInfo, AgentStatus, GitStatus, MainEvent, OrbitInfo, Server, Settings, Space, SpaceGroup, Tab, TabUsage, TransferState, UpdateState, UsageReport } from '@shared/types'
+import type { ActivityEntry, AgentActivity, AgentBase, AgentInfo, AgentStatus, GitStatus, LimitsSnapshot, MainEvent, OrbitInfo, Server, Settings, Space, SpaceGroup, Tab, TabUsage, TransferState, UpdateState, UsageReport } from '@shared/types'
 import { basename, IS_MAC, SPACE_COLORS, uid } from './lib/util'
 import { keyLabel } from '@shared/keys'
 import { hasTab, leaf, leafCount, placeTab as placeInLayout, prune, removeTab, replaceTab, setRatio, tabsIn, type DropSide } from '@shared/layout'
@@ -39,6 +39,9 @@ interface State {
   git: Record<string, GitStatus>
   /** server whose stats tiles are being customized */
   statsEditor?: string
+  /** plan limits of agent accounts, by account id */
+  limits: Record<string, LimitsSnapshot>
+  limitsEditor: boolean
   /** file copies to/from servers, by id (finished ones linger briefly) */
   transfers: Record<string, TransferState>
   /** developer: latest resource usage sample (only while the readout is on) */
@@ -175,6 +178,8 @@ export const useStore = create<State>((set, get) => {
     detached: {},
     update: { status: 'idle' },
     git: {},
+    limits: {},
+    limitsEditor: false,
 
     async init() {
       // optional: a renderer hot-reloaded onto an older main process doesn't have it yet
@@ -198,6 +203,7 @@ export const useStore = create<State>((set, get) => {
         servers, agents, statuses, activity, settings, ready: true
       })
       window.orbit.runningAgents?.().then((running) => set({ running }), () => {})
+      window.orbit.limits?.get().then((snaps) => set({ limits: Object.fromEntries(snaps.map((x) => [x.accountId, x])) }), () => {})
       for (const s of spaces) {
         window.orbit.fsWatch(s.root)
         window.orbit.git?.watch(s.root)

@@ -707,3 +707,38 @@ button.update-pill:hover { border-color: var(--accent); }
 .form-grid .segmented button { white-space: nowrap; }
 .remote-error { margin: auto; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--bad); }
 .remote-error p { margin: 0 0 6px; max-width: 360px; user-select: text; word-break: break-word; }
+
+/* ---- agent usage (plan limits) above the git panel */
+.limits-panel { flex: none; max-height: 45%; overflow-y: auto; border-top: 1px solid var(--line); padding: 3px 8px 8px; background: var(--bg-1); }
+.limits-panel.collapsed { padding-bottom: 5px; }
+.limits-head { display: flex; align-items: center; gap: 1px; height: 22px; }
+.limits-title { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); }
+.limits-title:hover { color: var(--fg-2); }
+.limits-head .icon-btn { padding: 3px; color: var(--fg-3); }
+.limits-head .icon-btn:hover { color: var(--fg); }
+.icon-btn.spinning svg { animation: limits-spin 0.9s linear infinite; }
+@keyframes limits-spin { to { transform: rotate(360deg); } }
+.limits-account + .limits-account { margin-top: 7px; }
+.limits-acct-row, .limits-compact { display: flex; align-items: center; gap: 6px; min-width: 0; height: 18px; font-size: 11px; }
+.limits-acct-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--fg); }
+.limits-plan { flex: none; padding: 0 4px; border-radius: 4px; border: 1px solid var(--line-2); font-size: 9px; font-weight: 600; letter-spacing: 0.05em; line-height: 13px; text-transform: uppercase; color: var(--fg-3); }
+.limits-ago { flex: none; padding: 0 2px; font-size: 10px; color: var(--fg-3); }
+.limits-ago:hover { color: var(--fg); }
+.limits-error { padding: 1px 0 0; font-size: 10px; line-height: 1.3; color: var(--bad); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.limits-error.stale { color: var(--warn); }
+.stats-led.warn { background: var(--warn); box-shadow: 0 0 5px color-mix(in srgb, var(--warn) 70%, transparent); }
+.limits-meter { position: relative; }
+.limits-meter b { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--fg-2); opacity: 0.75; }
+.limits-list-row { grid-template-columns: minmax(0, 1fr) 46px 34px; }
+.limits-compact { height: 20px; }
+.limits-chip { flex: none; font: 600 10.5px var(--mono); }
+.limits-chip i { font-style: normal; font-weight: 500; color: var(--fg-3); }
+
+.limits-modal .stats-editor { grid-template-columns: 260px 1fr; }
+.limits-preview { max-height: 52vh; overflow-y: auto; }
+.inline-select { margin-left: 4px; padding: 1px 4px; border-radius: 5px; background: var(--bg); border: 1px solid var(--line-2); color: var(--fg); font-size: 10.5px; text-transform: none; letter-spacing: 0; }
+.limits-acct-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.limits-acct-edit input { padding: 5px 8px; border-radius: 7px; background: var(--bg); border: 1px solid var(--line-2); color: var(--fg); font-size: 12px; min-width: 0; }
+.limits-acct-src { font: 11px var(--mono); color: var(--fg-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.limits-other { display: flex; gap: 6px; align-items: center; }
+.limits-other select { padding: 5px 6px; border-radius: 7px; background: var(--bg); border: 1px solid var(--line-2); color: var(--fg); font-size: 12px; }

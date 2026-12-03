@@ -28,6 +28,11 @@ const api: OrbitApi = {
   getStatuses: inv('status:get') as OrbitApi['getStatuses'],
   runningAgents: inv('agents:running') as OrbitApi['runningAgents'],
   setTabTitle: inv('tab:title') as OrbitApi['setTabTitle'],
+  limits: {
+    get: inv('limits:get') as OrbitApi['limits']['get'],
+    refresh: inv('limits:refresh') as OrbitApi['limits']['refresh'],
+    discover: inv('limits:discover') as OrbitApi['limits']['discover']
+  },
 
   termStart: inv('term:start') as OrbitApi['termStart'],
   termWrite: (id, data) => ipcRenderer.send('term:write', id, data),

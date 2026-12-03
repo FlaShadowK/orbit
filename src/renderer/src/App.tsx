@@ -13,6 +13,7 @@ import { Palette } from './components/Palette'
 import { ActivityPanel } from './components/ActivityPanel'
 import { SettingsModal } from './components/SettingsModal'
 import { StatsEditor } from './components/ServerStats'
+import { LimitsEditor } from './components/LimitsEditor'
 import { Icon } from './components/Icon'
 import { AliasForm, removeAlias } from './components/AgentAliases'
 import { keyLabel, spaceIndexShortcut, tabIndexShortcut } from '@shared/keys'
@@ -58,6 +59,9 @@ function useMainEvents(): void {
           break
         case 'transfer':
           trackTransfer(e.transfer)
+          break
+        case 'limits':
+          st().set({ limits: Object.fromEntries(e.snapshots.map((x) => [x.accountId, x])) })
           break
       }
     })
@@ -295,6 +299,7 @@ function MainApp() {
       <ServerModal />
       <SettingsModal />
       <StatsEditor />
+      <LimitsEditor />
       <Palette />
       {toast && <div className={`toast ${toast.kind}`}>{toast.text}</div>}
     </div>

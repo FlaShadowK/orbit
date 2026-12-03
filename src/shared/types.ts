@@ -185,6 +185,87 @@ export interface Settings {
   devMode?: boolean
   /** developer: CPU / memory under each space and tab */
   showUsage?: boolean
+  /** plan limits of agent accounts, shown above the git panel */
+  limitsWidget?: LimitsWidgetConfig
+}
+
+// ---- agent plan limits (Claude Code / Codex accounts)
+
+export type LimitsProvider = 'claude' | 'codex'
+
+/** One agent sign-in, e.g. Claude with CLAUDE_CONFIG_DIR=~/.claude-work. */
+export interface LimitsAccount {
+  id: string
+  label: string
+  provider: LimitsProvider
+  /** CLAUDE_CONFIG_DIR / CODEX_HOME; unset means the default (~/.claude, ~/.codex) */
+  dir?: string
+}
+
+export type LimitsMetric = 'session' | 'weekly' | 'models' | 'breakdown' | 'extra' | 'tokensToday'
+export type LimitsTileType = 'bar' | 'gauge' | 'value' | 'list'
+
+export interface LimitsTile {
+  id: string
+  account: string
+  metric: LimitsMetric
+  type: LimitsTileType
+  /** columns in the 2-column tile grid */
+  span: 1 | 2
+}
+
+export interface LimitsWidgetConfig {
+  show: boolean
+  accounts: LimitsAccount[]
+  tiles: LimitsTile[]
+  /** 0 = only when asked */
+  refreshMinutes: number
+  collapsed?: boolean
+}
+
+/** A rate-limit window: how much of it is used and when it starts over. */
+export interface UsageLimit {
+  percent: number
+  /** epoch ms */
+  resetsAt?: number
+  windowMinutes: number
+  /** model or surface name for scoped limits */
+  label?: string
+}
+
+export interface TokenTotals {
+  input: number
+  output: number
+  cacheRead: number
+  cacheWrite: number
+  /** all four together, per model */
+  byModel: Record<string, number>
+}
+
+export interface LimitsSnapshot {
+  accountId: string
+  provider: LimitsProvider
+  /** pro, max, team, plus… */
+  plan?: string
+  /** 5-hour window */
+  session?: UsageLimit
+  /** 7-day window, all models */
+  weekly?: UsageLimit
+  /** 7-day windows of single models */
+  models?: UsageLimit[]
+  /** where this week's usage went (Claude Code, chats…), percent of the total */
+  breakdown?: { label: string; percent: number }[]
+  /** pay-as-you-go credits on top of the plan, in currency units */
+  extra?: { used: number; limit?: number; currency: string }
+  /** from local transcripts, since midnight */
+  tokensToday?: TokenTotals
+  /** last successful refresh */
+  updatedAt?: number
+  /** when the numbers were true (Codex: its last session event) */
+  asOf?: number
+  /** the last refresh failed; any numbers are from before */
+  error?: string
+  refreshing?: boolean
 }
 
 export interface ActivityEntry {
@@ -323,6 +404,7 @@ export type MainEvent =
   | { type: 'transfer'; transfer: TransferState }
   /** settings changed in some window (theme etc.) */
   | { type: 'settings'; settings: Settings }
+  | { type: 'limits'; snapshots: LimitsSnapshot[] }
 
 export type UpdateState =
   | { status: 'idle' | 'checking' | 'none'; version?: string; error?: string }
