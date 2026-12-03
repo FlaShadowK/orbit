@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'crypto'
 import { readdir, stat } from 'fs/promises'
-import { basename, join } from 'path'
+import { basename, join, posix } from 'path'
 import type { AgentAlias, LimitsAccount, LimitsProvider, LimitsSnapshot, LimitsTile, TokenTotals, UsageLimit } from '@shared/types'
 
 // Pure parsing for the plan-limits widget (no Electron, no I/O): see limits.ts for the reading side.
@@ -8,7 +8,8 @@ import type { AgentAlias, LimitsAccount, LimitsProvider, LimitsSnapshot, LimitsT
 const SESSION_MINUTES = 5 * 60
 const WEEK_MINUTES = 7 * 24 * 60
 
-const expandHome = (p: string, home: string): string => (p === '~' || p.startsWith('~/') ? join(home, p.slice(1)) : p)
+// the keychain is macOS only, so these are always POSIX paths (path.join would turn them into \ on Windows)
+const expandHome = (p: string, home: string): string => (p === '~' || p.startsWith('~/') ? posix.join(home, p.slice(1)) : p)
 
 /**
  * Claude Code keeps its sign-in in the macOS keychain: the default config folder under
@@ -18,7 +19,7 @@ export function claudeCredentialService(dir: string | undefined, home: string): 
   const base = 'Claude Code-credentials'
   if (!dir) return base
   const full = expandHome(dir, home)
-  if (full === join(home, '.claude')) return base
+  if (full === posix.join(home, '.claude')) return base
   return `${base}-${createHash('sha256').update(full).digest('hex').slice(0, 8)}`
 }
 

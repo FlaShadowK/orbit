@@ -188,7 +188,7 @@ describe('transcriptFiles', () => {
   it('finds transcripts of workflow subagents nested deep in a session folder', async () => {
     const { mkdtempSync, mkdirSync, writeFileSync, utimesSync } = await import('fs')
     const { tmpdir } = await import('os')
-    const { join } = await import('path')
+    const { join, relative, sep } = await import('path')
     const root = mkdtempSync(join(tmpdir(), 'orbit-transcripts-'))
     const deep = join(root, 'proj', 'session', 'subagents', 'workflows', 'wf_1')
     mkdirSync(deep, { recursive: true })
@@ -196,7 +196,7 @@ describe('transcriptFiles', () => {
     writeFileSync(join(deep, 'agent-a.jsonl'), '')
     writeFileSync(join(root, 'proj', 'old.jsonl'), '')
     utimesSync(join(root, 'proj', 'old.jsonl'), new Date(0), new Date(0))
-    const files = (await transcriptFiles(root, Date.now() - 60_000)).map((f) => f.slice(root.length)).sort()
-    expect(files).toEqual(['/proj/session.jsonl', '/proj/session/subagents/workflows/wf_1/agent-a.jsonl'])
+    const files = (await transcriptFiles(root, Date.now() - 60_000)).map((f) => relative(root, f).split(sep).join('/')).sort()
+    expect(files).toEqual(['proj/session.jsonl', 'proj/session/subagents/workflows/wf_1/agent-a.jsonl'])
   })
 })
